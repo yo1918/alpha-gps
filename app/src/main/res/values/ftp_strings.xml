@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ftp_tile_label">FTP Receiver</string>
+    <string name="ftp_tile_starting">Starting…</string>
+    <string name="ftp_tile_stopped">Stopped</string>
+    <string name="ftp_tile_error">Error</string>
+
+    <string name="ftp_channel_service_name">FTP Receiver</string>
+    <string name="ftp_channel_service_description">Keeps local Wi-Fi FTP receiver active for camera transfers</string>
+    <string name="ftp_channel_events_name">Received photos</string>
+    <string name="ftp_channel_events_description">Notifications when photos are received from the camera</string>
+
+    <string name="ftp_notif_title_starting">Starting FTP receiver…</string>
+    <string name="ftp_notif_title_running">FTP receiver active</string>
+    <string name="ftp_notif_text_waiting">Waiting for camera (%1$s:%2$d)</string>
+    <string name="ftp_notif_text_running_count">%1$s:%2$d · %3$d received</string>
+    <string name="ftp_notif_action_stop">Stop</string>
+    <string name="ftp_notif_action_open">Open</string>
+    <string name="ftp_notif_action_share">Share</string>
+    <string name="ftp_notif_received_summary_title">Photos received (%1$d)</string>
+    <string name="ftp_notif_received_summary_text">Latest: %1$s (%2$s)</string>
+
+    <string name="ftp_info_idle_timeout">Stopped automatically after %1$d min of inactivity</string>
+    <string name="ftp_info_band_fallback_auto">5 GHz hotspot unavailable on this device; switched to automatic band</string>
+    <string name="ftp_info_ip_changed">Network address changed to %1$s</string>
+
+    <string name="ftp_error_fgs_permission">Cannot start FTP foreground service without required permissions</string>
+    <string name="ftp_error_wifi_disabled">Wi-Fi is turned off. Turn on Wi-Fi and try again.</string>
+    <string name="ftp_error_permission_missing">Nearby Wi-Fi / Location permission is required to start the receiver.</string>
+    <string name="ftp_error_local_network_permission_missing">Local network permission is required on Android 17+ to start the FTP receiver.</string>
+    <string name="ftp_error_p2p_unsupported">Wi-Fi Direct is not supported on this device.</string>
+    <string name="ftp_error_p2p_busy">Wi-Fi Direct is busy (code %1$d). Close other Wi-Fi Direct apps and retry.</string>
+    <string name="ftp_error_p2p_timeout">Timed out waiting for Wi-Fi Direct group creation. Please try again.</string>
+    <string name="ftp_error_p2p_failed">Failed to start Wi-Fi Direct group (code %1$d).</string>
+    <string name="ftp_error_hotspot_unsupported">Local-only hotspot is not supported on this device.</string>
+    <string name="ftp_error_hotspot_failed">Failed to start local-only hotspot (code %1$d).</string>
+    <string name="ftp_error_no_local_ip">Could not find a local Wi-Fi IPv4 address.</string>
+    <string name="ftp_error_port_in_use">FTP port %1$d is already in use.</string>
+    <string name="ftp_error_bind_failed">Failed to bind FTP server on %1$s:%2$d.</string>
+    <string name="ftp_error_generic">FTP receiver error: %1$s</string>
+
+    <string name="ftp_log_ignored_raw">RAW saving is disabled; acknowledged and ignored</string>
+    <string name="ftp_log_saved_image">Saved to DCIM/AlphaGPS</string>
+    <string name="ftp_log_saved_raw">Saved to Download/AlphaGPS_RAW</string>
+    <string name="ftp_log_saved_to_path">Saved to %1$s</string>
+    <string name="ftp_log_save_failed">Failed to save file</string>
+    <string name="ftp_log_invalid_file">Corrupted or incomplete file discarded</string>
+    <string name="ftp_log_transfer_aborted">Transfer interrupted or aborted</string>
+
+    <!-- UI: Top bar & Navigation -->
+    <string name="ftp_topbar_button">FTP</string>
+    <string name="ftp_screen_title">FTP Photo Receiver</string>
+    <string name="ftp_cd_back">Back</string>
+    <string name="ftp_cd_settings">FTP settings</string>
+    <string name="ftp_cd_guide">Sony camera FTP guide</string>
+    <string name="ftp_cd_copy">Copy %1$s</string>
+    <string name="ftp_cd_clear_logs">Clear transfer logs</string>
+
+    <!-- UI: Server status & Control -->
+    <string name="ftp_status_stopped">Stopped</string>
+    <string name="ftp_status_starting">Starting…</string>
+    <string name="ftp_status_running">Listening</string>
+    <string name="ftp_status_error">Error</string>
+    <string name="ftp_server_control_title">Local FTP Server</string>
+    <string name="ftp_server_received_count">%1$d received</string>
+    <string name="ftp_server_toggle_cd">Toggle FTP receiver server</string>
+    <string name="ftp_server_starting_hint">Preparing local Wi-Fi network and FTP port…</string>
+    <string name="ftp_server_stopped_hint">Turn on the switch to receive photos directly from your camera.</string>
+    <string name="ftp_server_running_hint">Waiting for camera FTP transfer on the local network.</string>
+    <string name="ftp_server_restarting_notice">Restarting FTP server to apply new settings…</string>
+
+    <!-- UI: Permissions -->
+    <string name="ftp_perm_required_title">Permissions required</string>
+    <string name="ftp_perm_local_network_desc_37">Local network permission is required on Android 17+ to host a Wi-Fi Direct group, local hotspot, or local FTP server.</string>
+    <string name="ftp_perm_wifi_desc_33">Nearby Wi-Fi devices permission is required to create a Wi-Fi Direct group or local hotspot for camera transfers.</string>
+    <string name="ftp_perm_location_desc">Precise location permission is required on this Android version to manage Wi-Fi Direct or local hotspot connections.</string>
+    <string name="ftp_perm_storage_desc">Storage permission is required on Android 9 and lower to save received photos to DCIM/AlphaGPS.</string>
+    <string name="ftp_perm_notif_warning_title">Notifications disabled</string>
+    <string name="ftp_perm_notif_warning_desc">The receiver still works, but background status and photo preview alerts will not be shown.</string>
+    <string name="ftp_perm_request_button">Grant permission</string>
+    <string name="ftp_perm_settings_button">App settings</string>
+
+    <!-- UI: Network mode -->
+    <string name="ftp_mode_section_title">Local Network Mode</string>
+    <string name="ftp_mode_wifi_direct">Wi-Fi Direct (Fixed IP)</string>
+    <string name="ftp_mode_local_hotspot">Local Hotspot</string>
+    <string name="ftp_mode_existing_wifi">Current Wi-Fi / Hotspot</string>
+    <string name="ftp_mode_wifi_direct_desc">Creates a direct local Wi-Fi group (typically 192.168.49.1) without sharing mobile data.</string>
+    <string name="ftp_mode_local_hotspot_desc">Starts an Android local-only hotspot with a system-assigned SSID and password.</string>
+    <string name="ftp_mode_existing_wifi_desc">Binds to the Wi-Fi network or hotspot this phone is currently using.</string>
+
+    <!-- UI: Connection info card -->
+    <string name="ftp_conn_title_active">Connection Info (Active)</string>
+    <string name="ftp_conn_title_preview">Connection Info (Preview)</string>
+    <string name="ftp_cellular_keep_badge">Cellular internet kept · Mobile data not shared</string>
+    <string name="ftp_conn_wifi_first_hint">Connect your camera to %1$s Wi-Fi first</string>
+    <string name="ftp_conn_mode">Mode</string>
+    <string name="ftp_conn_band">Band</string>
+    <string name="ftp_conn_ssid">Wi-Fi SSID</string>
+    <string name="ftp_conn_wifi_password">Wi-Fi Password</string>
+    <string name="ftp_conn_ip">IP Address</string>
+    <string name="ftp_conn_port">Port</string>
+    <string name="ftp_conn_username">FTP Username</string>
+    <string name="ftp_conn_password">FTP Password</string>
+    <string name="ftp_conn_anonymous_allowed">Anonymous login allowed</string>
+    <string name="ftp_conn_value_pending">Assigned on start</string>
+    <string name="ftp_conn_value_current_wifi">Use current Wi-Fi settings</string>
+    <string name="ftp_conn_copy_all">Copy all</string>
+    <string name="ftp_copied_toast">Copied %1$s</string>
+    <string name="ftp_copied_all_toast">Copied all connection info</string>
+    <string name="ftp_copy_all_label">AlphaGPS FTP</string>
+
+    <!-- UI: Storage & Controls -->
+    <string name="ftp_storage_section_title">Storage &amp; Controls</string>
+    <string name="ftp_storage_image_path_label">JPEG / HEIF save folder</string>
+    <string name="ftp_storage_image_path_single">DCIM/AlphaGPS/</string>
+    <string name="ftp_storage_image_path_model_slash_date">DCIM/AlphaGPS/A7M5/2026-04-19/</string>
+    <string name="ftp_storage_image_path_model_date">DCIM/AlphaGPS/A7M5_2026-04-19/</string>
+    <string name="ftp_storage_image_path_date_model">DCIM/AlphaGPS/2026-04-19_A7M5/</string>
+    <string name="ftp_storage_folder_mode_title">Folder organization</string>
+    <string name="ftp_storage_folder_mode_single">Single folder</string>
+    <string name="ftp_storage_folder_mode_model_slash_date">Model / Date</string>
+    <string name="ftp_storage_folder_mode_model_date">Model_Date (Default)</string>
+    <string name="ftp_storage_folder_mode_date_model">Date_Model</string>
+    <string name="ftp_storage_folder_mode_gallery_hint">Samsung Gallery uses only the last folder name as the album, so Model_Date is recommended.</string>
+    <string name="ftp_storage_save_raw_title">Save RAW (ARW) separately</string>
+    <string name="ftp_storage_save_raw_desc">When on, RAW files save to Download/AlphaGPS_RAW. When off, they are acknowledged and skipped.</string>
+    <string name="ftp_storage_notify_title">Receive notification with thumbnail</string>
+    <string name="ftp_storage_notify_desc">Show a preview alert whenever a photo finishes transferring.</string>
+    <string name="ftp_idle_timeout_title">Auto-stop on inactivity</string>
+    <string name="ftp_idle_off">Off</string>
+    <string name="ftp_idle_15">15 min</string>
+    <string name="ftp_idle_30">30 min</string>
+    <string name="ftp_idle_60">60 min</string>
+
+    <!-- UI: Transfer logs -->
+    <string name="ftp_logs_section_title">Recent Transfers</string>
+    <string name="ftp_logs_empty">No transfers yet. Photos sent from the camera will appear here.</string>
+    <string name="ftp_logs_clear">Clear</string>
+    <string name="ftp_logs_status_success">Success</string>
+    <string name="ftp_logs_status_failed">Failed</string>
+    <string name="ftp_logs_status_ignored_raw">RAW ignored</string>
+    <string name="ftp_logs_saved_as">Saved as: %1$s</string>
+    <string name="ftp_logs_open_hint">Tap to view in gallery</string>
+    <string name="ftp_logs_open_failed">No app found to open this file.</string>
+
+    <!-- UI: Settings dialog -->
+    <string name="ftp_settings_title">FTP &amp; Wi-Fi Direct Settings</string>
+    <string name="ftp_settings_port_label">FTP Port</string>
+    <string name="ftp_settings_port_hint">1024–65535 (default 2121)</string>
+    <string name="ftp_settings_passive_start_label">Passive Port Start</string>
+    <string name="ftp_settings_passive_end_label">Passive Port End</string>
+    <string name="ftp_settings_passive_hint">Range 1024–65535, start must be &lt;= end (default 50000–50010)</string>
+    <string name="ftp_settings_username_label">FTP Username</string>
+    <string name="ftp_settings_password_label">FTP Password</string>
+    <string name="ftp_settings_generate">Generate</string>
+    <string name="ftp_settings_anonymous_title">Allow anonymous login</string>
+    <string name="ftp_settings_anonymous_desc">Off by default. Anyone connected to the same local network could upload files without a password.</string>
+    <string name="ftp_settings_wifi_section">Wi-Fi Direct Group</string>
+    <string name="ftp_settings_ssid_suffix_label">SSID Suffix</string>
+    <string name="ftp_settings_ssid_preview">Full SSID: %1$s (%2$d / 32 bytes)</string>
+    <string name="ftp_settings_wifi_pass_label">Wi-Fi Direct Password</string>
+    <string name="ftp_settings_wifi_pass_hint">8–63 printable ASCII characters</string>
+    <string name="ftp_settings_band_label">Preferred Band</string>
+    <string name="ftp_band_5ghz">5 GHz</string>
+    <string name="ftp_band_2ghz">2.4 GHz</string>
+    <string name="ftp_band_auto">Auto</string>
+    <string name="ftp_settings_error_port">Enter a valid port (1024–65535).</string>
+    <string name="ftp_settings_error_passive_range">Use valid ports (1024–65535) with start &lt;= end.</string>
+    <string name="ftp_settings_error_username">Username cannot be empty.</string>
+    <string name="ftp_settings_error_password">Password cannot be empty unless anonymous login is enabled.</string>
+    <string name="ftp_settings_error_ssid">Full SSID must be 9–32 UTF-8 bytes and match DIRECT-AG-…</string>
+    <string name="ftp_settings_error_ssid_chars">Suffix can only contain letters, digits, - and _.</string>
+    <string name="ftp_settings_error_wifi_pass">Password must be 8–63 printable ASCII characters.</string>
+    <string name="ftp_action_save">Save</string>
+    <string name="ftp_action_cancel">Cancel</string>
+    <string name="ftp_action_close">Close</string>
+
+    <!-- UI: Sony guide bottom sheet -->
+    <string name="ftp_guide_title">Sony Camera FTP Guide</string>
+    <string name="ftp_guide_subtitle">Recommended Server 2 profile for A7R6 / A7C II</string>
+    <string name="ftp_guide_current_values_title">Values to enter on the camera</string>
+    <string name="ftp_guide_server_profile_title">1. Register Server 2</string>
+    <string name="ftp_guide_server_profile_body">Menu → Network → Transfer/Remote → FTP Transfer Func. → Server Setting → Server 2\n• Security Protocol: Off (plain FTP)\n• Passive Mode: On\n• Host / IP: %1$s\n• Port: %2$d\n• Destination Folder: / (root)\n• User / Password: Use the credentials shown above (or anonymous if enabled).</string>
+    <string name="ftp_guide_wifi_title">2. Connect camera to phone Wi-Fi</string>
+    <string name="ftp_guide_wifi_body">Connect the camera to the Wi-Fi Direct group (SSID: %1$s) or the local hotspot shown on the receiver screen. Mobile data stays on your phone and is not shared with the camera.</string>
+    <string name="ftp_guide_jpeg_title">3. Transfer JPEG only &amp; C1 workflow</string>
+    <string name="ftp_guide_jpeg_body">• Set File Format (Send) to JPEG to keep transfers fast.\n• Assign C1 (or another custom button) to Protect / FTP Transfer.\n• In playback, press C1 on shots you want to send; the camera automatically pushes them to DCIM/AlphaGPS.\n• If you leave RAW saving off, accidental RAW transfers are cleanly acknowledged without filling storage.</string>
+    <string name="ftp_guide_tip_title">Tip</string>
+    <string name="ftp_guide_tip_body">Keep Server 1 for your home/studio FTP if you use one, and dedicate Server 2 to AlphaGPS field transfers.</string>
+</resources>

@@ -1,3 +1,4 @@
+// Modified in AlphaGPS fork (2026-12-28) under GPL-3.0-or-later: added onFtpClick wiring and localized fallback message.
 package com.saschl.cameragps.ui.device
 
 import android.annotation.SuppressLint
@@ -37,15 +38,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
-import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import cameragps.sharednew.generated.resources.Res
 import cameragps.sharednew.generated.resources.dismiss_button
-import cameragps.sharednew.generated.resources.donation_dialog_confirm
-import cameragps.sharednew.generated.resources.donation_dialog_dismiss
-import cameragps.sharednew.generated.resources.donation_dialog_message
-import cameragps.sharednew.generated.resources.donation_dialog_title
 import cameragps.sharednew.generated.resources.guide_open_button
 import cameragps.sharednew.generated.resources.pairing_failed_device_message
 import cameragps.sharednew.generated.resources.pairing_failed_hint_camera_pairing
@@ -59,6 +55,7 @@ import com.sasch.cameragps.sharednew.database.getDatabaseBuilder
 import com.sasch.cameragps.sharednew.whatsnew.WhatsNewDialog
 import com.sasch.cameragps.sharednew.whatsnew.WhatsNewState
 import com.saschl.cameragps.AppServices
+import com.saschl.cameragps.R
 import com.saschl.cameragps.service.AssociatedDeviceCompat
 import com.saschl.cameragps.service.BluetoothStateBroadcastReceiver
 import com.saschl.cameragps.service.LocationSenderService
@@ -66,7 +63,6 @@ import com.saschl.cameragps.service.getAssociatedDevices
 import com.saschl.cameragps.ui.EnhancedLocationPermissionBox
 import com.saschl.cameragps.ui.pairing.startDevicePresenceObservation
 import com.saschl.cameragps.ui.review.launchInAppReviewIfDue
-import com.saschl.cameragps.utils.PreferencesManager
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -77,12 +73,11 @@ import timber.log.Timber
 fun CameraDeviceManager(
     whatsNew: WhatsNewState? = null,
     startupPromptActive: Boolean = false,
-    forceShowDonationDialogOnEnter: Boolean = false,
-    onForceDonationDialogConsumed: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     onHelpClick: () -> Unit = {},
     onTroubleshootingClick: () -> Unit = {},
-    onLogsClick: () -> Unit = {}
+    onLogsClick: () -> Unit = {},
+    onFtpClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -126,7 +121,6 @@ fun CameraDeviceManager(
     }
 
     var isReviewFlowActive by remember { mutableStateOf(false) }
-    var showDonationDialog by remember { mutableStateOf(false) }
     val pairingFailedAddress by AppServices.from(context).pairingFailedDevice.collectAsState()
     // Suppresses re-showing the pairing-failure dialog for the same device: the failed
     // camera keeps auto-reconnecting and may exhaust its pairing retries repeatedly.
@@ -158,44 +152,6 @@ fun CameraDeviceManager(
         if (associatedDevices.isNotEmpty() && lifecycleState == Lifecycle.State.RESUMED) {
             // Due-date/count checks live in the flavor hook; no-op in foss.
             launchInAppReviewIfDue(context, activity) { isReviewFlowActive = it }
-        }
-    }
-
-    LaunchedEffect(
-        lifecycleState,
-        associatedDevices,
-        isReviewFlowActive,
-        startupPromptActive,
-        whatsNew?.pending
-    ) {
-        if (SCREENSHOT_MODE || startupPromptActive || whatsNew?.pending == true) return@LaunchedEffect
-        if (!isReviewFlowActive &&
-            associatedDevices.isNotEmpty() &&
-            PreferencesManager.donationHintLastShownDaysAgo(
-                context.applicationContext,
-                true
-            ) >= 30 &&
-            lifecycleState == Lifecycle.State.RESUMED &&
-            PreferencesManager.donationHintShownTimes(context.applicationContext) < 1
-        ) {
-            PreferencesManager.setDonationHintShownNow(context.applicationContext)
-            PreferencesManager.increaseDonationHintShownTimes(context.applicationContext)
-            showDonationDialog = true
-        }
-    }
-
-    LaunchedEffect(
-        forceShowDonationDialogOnEnter,
-        lifecycleState,
-        showDonationDialog,
-        startupPromptActive,
-        whatsNew?.pending
-    ) {
-        if (SCREENSHOT_MODE || startupPromptActive || whatsNew?.pending == true) return@LaunchedEffect
-        if (!forceShowDonationDialogOnEnter || showDonationDialog) return@LaunchedEffect
-        if (lifecycleState == Lifecycle.State.RESUMED) {
-            showDonationDialog = true
-            onForceDonationDialogConsumed()
         }
     }
 
@@ -235,14 +191,14 @@ fun CameraDeviceManager(
 
     if (!SCREENSHOT_MODE && whatsNew?.pending == true && !startupPromptActive &&
         lifecycleState == Lifecycle.State.RESUMED && !isReviewFlowActive &&
-        !showDonationDialog && selectedDevice == null &&
+        selectedDevice == null &&
         (pairingFailedAddress == null || pairingFailedAddress == dismissedPairingFailedAddress)
     ) {
         whatsNew.release?.let { WhatsNewDialog(it, onDismiss = whatsNew::dismiss) }
     }
 
     if (deviceManager == null || adapter == null) {
-        Text(text = "No Companion device manager found. The device does not support it.")
+        Text(text = androidx.compose.ui.res.stringResource(R.string.no_companion_device_manager))
     } else {
         // Shared by the detail screen's Remove button and the list's swipe-to-delete
         val disassociateDevice: (AssociatedDeviceCompat) -> Unit = { device ->
@@ -330,7 +286,8 @@ fun CameraDeviceManager(
                         onSettingsClick = onSettingsClick,
                         onHelpClick = onHelpClick,
                         onTroubleshootingClick = onTroubleshootingClick,
-                        onLogsClick = onLogsClick
+                        onLogsClick = onLogsClick,
+                        onFtpClick = onFtpClick
                     )
                 }
             } else {
@@ -401,30 +358,5 @@ fun CameraDeviceManager(
                     }
                 )
             }
-
-        if (showDonationDialog) {
-            AlertDialog(
-                onDismissRequest = { showDonationDialog = false },
-                title = { Text(text = stringResource(Res.string.donation_dialog_title)) },
-                text = { Text(text = stringResource(Res.string.donation_dialog_message)) },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            showDonationDialog = false
-                            val intent = Intent(Intent.ACTION_VIEW, BUY_ME_A_COFFEE_URL.toUri())
-                            runCatching { context.startActivity(intent) }
-                                .onFailure { Timber.w(it, "Failed to open donation link") }
-                        }
-                    ) { Text(text = stringResource(Res.string.donation_dialog_confirm)) }
-                },
-                dismissButton = {
-                    TextButton(onClick = {
-                        showDonationDialog = false
-                    }) { Text(text = stringResource(Res.string.donation_dialog_dismiss)) }
-                }
-            )
-        }
     }
 }
-
-private const val BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/wj8tism4dq"

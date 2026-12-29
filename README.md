@@ -1,5 +1,33 @@
 # Alpha GPS
 
+> **포크 안내 (GPL-3.0)**
+>
+> 이 저장소는 [Saschl/alpha-gps](https://github.com/Saschl/alpha-gps)(`GPL-3.0`)를 기반으로 `2026-12-28`에 수정한 포크이며, 동일한 `GPL-3.0-or-later` 라이선스로 배포됩니다.
+>
+> **추가된 핵심 기능**
+> 1. **5GHz Wi-Fi Direct GO 직결 FTP**: `DIRECT-AG-AlphaGPS` / `192.168.49.1:2121` 직결 수신으로 셀룰러 인터넷을 유지하고 모바일 데이터를 공유하지 않습니다. `LocalOnlyHotspot`·기존 Wi-Fi 폴백과 Android 17 `ACCESS_LOCAL_NETWORK` 및 Qualcomm 거짓 `onFailure(0)` 응답에 대응합니다.
+> 2. **무음 백그라운드 수신**: 독립 `connectedDevice` Foreground Service, `IMPORTANCE_LOW` 무음 단일 요약 알림, 빠른 설정 타일, 무전송 자동 종료 타이머를 지원합니다.
+> 3. **EXIF 기종·날짜 4종 폴더 정리**: `단일 폴더` / `기종 / 날짜` / `기종_날짜`(기본) / `날짜_기종` 4종 모드를 제공하며, `ILCE-7RM6→A7R6`, `ILCE-7CM2→A7C2`, `ILCE-7M4→A7M4`, `ILCE-7M5→A7M5`, `ILCE-6000→A6000` 단축명을 적용합니다. 영상이나 EXIF가 없으면 BLE 연결 카메라명으로 폴백합니다.
+> 4. **RAW 분리 저장**: 기본값은 RAW 무시이며, 옵션을 켜면 `Download/AlphaGPS_RAW`에 분리 저장합니다.
+> 5. **전체 한국어 UI 지원**: `values-ko` 전체 번역과 앱 내/시스템 언어 자동 등록을 지원합니다.
+>
+> **유지 및 변경 사항**: 기존 BLE GPS 지오태깅·자동 재연결·Always On 동작은 변경하지 않았습니다. 기부 팝업은 비활성화했고, 도움말 화면에 원작자 후원 안내 및 포크 버그 제보 링크([yo1918/alpha-gps/issues](https://github.com/yo1918/alpha-gps/issues))를 제공합니다.
+>
+> ---
+>
+> **Fork Notice (GPL-3.0)**
+>
+> Modified on `2026-12-28` from [Saschl/alpha-gps](https://github.com/Saschl/alpha-gps) (`GPL-3.0`). Distributed under the same `GPL-3.0-or-later` license.
+>
+> **Key Fork Additions**
+> 1. **5GHz Wi-Fi Direct GO local FTP**: Direct transfer via `DIRECT-AG-AlphaGPS` / `192.168.49.1:2121` while keeping cellular internet active and without sharing mobile data, with `LocalOnlyHotspot` and existing Wi-Fi fallbacks plus Android 17 `ACCESS_LOCAL_NETWORK` and Qualcomm false `onFailure(0)` handling.
+> 2. **Silent background receiving**: Independent `connectedDevice` Foreground Service, single silent `IMPORTANCE_LOW` summary notification, Quick Settings tile, and idle auto-stop timer.
+> 3. **EXIF model & date folder organization (4 modes)**: `Flat` / `Model / Date` / `Model_Date` (default) / `Date_Model`, mapping `ILCE-7RM6→A7R6`, `ILCE-7CM2→A7C2`, `ILCE-7M4→A7M4`, `ILCE-7M5→A7M5`, `ILCE-6000→A6000`, with BLE-connected camera name fallback for videos or missing EXIF.
+> 4. **Separate RAW storage**: RAW files are ignored by default; when enabled, they are saved separately to `Download/AlphaGPS_RAW`.
+> 5. **Full Korean UI localization**: Complete `values-ko` translation with automatic in-app/system language registration.
+>
+> **Unchanged & Notes**: Existing BLE GPS geotagging, auto-reconnect, and Always On behavior remain unchanged. Donation popups are disabled, and the Help screen links to upstream support and fork issue reporting ([yo1918/alpha-gps/issues](https://github.com/yo1918/alpha-gps/issues)).
+
 **Website: [alphagps.app](https://alphagps.app)** — features, supported cameras and FAQ.
 
 <p>

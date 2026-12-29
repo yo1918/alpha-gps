@@ -1,3 +1,4 @@
+// Modified in AlphaGPS fork (2026-12-28) under GPL-3.0-or-later: added FTP top bar action.
 package com.saschl.cameragps.ui.device
 
 import android.Manifest
@@ -10,6 +11,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -62,7 +64,8 @@ fun DevicesScreen(
     onSettingsClick: () -> Unit = {},
     onHelpClick: () -> Unit = {},
     onTroubleshootingClick: () -> Unit = {},
-    onLogsClick: () -> Unit = {}
+    onLogsClick: () -> Unit = {},
+    onFtpClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
     // State for managing pairing after association
@@ -93,6 +96,16 @@ fun DevicesScreen(
     SharedDevicesScreen(
         title = stringResource(Res.string.header_device_list),
         topBarActions = {
+            TextButton(
+                onClick = onFtpClick,
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = androidx.compose.ui.res.stringResource(R.string.ftp_topbar_button),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             IconButton(
                 onClick = onHelpClick
             ) {

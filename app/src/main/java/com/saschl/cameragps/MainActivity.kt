@@ -1,3 +1,4 @@
+// Modified in AlphaGPS fork (2026-12-28) under GPL-3.0-or-later: added FtpReceiver route.
 package com.saschl.cameragps
 
 import android.app.Activity
@@ -42,6 +43,7 @@ import com.saschl.cameragps.ui.TroubleshootingScreen
 import com.saschl.cameragps.ui.WelcomeScreen
 import com.saschl.cameragps.ui.device.CameraDeviceManager
 import com.saschl.cameragps.ui.device.SCREENSHOT_MODE
+import com.saschl.cameragps.ui.ftp.FtpReceiverScreen
 import com.saschl.cameragps.ui.settings.SettingsScreen
 import com.saschl.cameragps.utils.CrashReporting
 import com.saschl.cameragps.utils.PreferencesManager
@@ -169,11 +171,6 @@ class MainActivity : AppCompatActivity() {
                 )
             )
         }
-        var forceDonationDialogThisLaunch by remember {
-            mutableStateOf(
-                PreferencesManager.consumeForceDonationDialogOnNextAppStart(context)
-            )
-        }
 
         NavDisplay(
             backStack = backStack,
@@ -245,10 +242,6 @@ class MainActivity : AppCompatActivity() {
                             CameraDeviceManager(
                                 whatsNew = whatsNew,
                                 startupPromptActive = showSentryDialog,
-                                forceShowDonationDialogOnEnter = forceDonationDialogThisLaunch,
-                                onForceDonationDialogConsumed = {
-                                    forceDonationDialogThisLaunch = false
-                                },
                                 onSettingsClick = {
                                     backStack.add(AppDestination.Settings)
                                 },
@@ -260,6 +253,9 @@ class MainActivity : AppCompatActivity() {
                                 },
                                 onLogsClick = {
                                     backStack.add(AppDestination.Logs)
+                                },
+                                onFtpClick = {
+                                    backStack.add(AppDestination.FtpReceiver)
                                 }
                             )
                         }
@@ -272,6 +268,16 @@ class MainActivity : AppCompatActivity() {
                                 }
                             )
                         }
+                    }
+                }
+
+                AppDestination.FtpReceiver -> {
+                    NavEntry(AppDestination.FtpReceiver) {
+                        FtpReceiverScreen(
+                            onBack = {
+                                popBackStackIfPossible()
+                            }
+                        )
                     }
                 }
 
@@ -316,4 +322,7 @@ private sealed interface AppDestination : NavKey {
 
     @Serializable
     data object Logs : AppDestination
+
+    @Serializable
+    data object FtpReceiver : AppDestination
 }

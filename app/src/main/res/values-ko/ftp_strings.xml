@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ftp_tile_label">FTP 수신</string>
+    <string name="ftp_tile_starting">시작 중…</string>
+    <string name="ftp_tile_stopped">정지됨</string>
+    <string name="ftp_tile_error">오류</string>
+
+    <string name="ftp_channel_service_name">FTP 수신 서버</string>
+    <string name="ftp_channel_service_description">카메라 사진 전송을 위해 로컬 Wi-Fi FTP 수신을 유지합니다</string>
+    <string name="ftp_channel_events_name">사진 수신 알림</string>
+    <string name="ftp_channel_events_description">카메라에서 사진이 수신되면 알림을 표시합니다</string>
+
+    <string name="ftp_notif_title_starting">FTP 수신 서버 시작 중…</string>
+    <string name="ftp_notif_title_running">FTP 수신 실행 중</string>
+    <string name="ftp_notif_text_waiting">카메라 연결 대기 중 (%1$s:%2$d)</string>
+    <string name="ftp_notif_text_running_count">%1$s:%2$d · %3$d장 수신</string>
+    <string name="ftp_notif_action_stop">중지</string>
+    <string name="ftp_notif_action_open">열기</string>
+    <string name="ftp_notif_action_share">공유</string>
+    <string name="ftp_notif_received_summary_title">사진 수신 완료 (%1$d장)</string>
+    <string name="ftp_notif_received_summary_text">최근: %1$s (%2$s)</string>
+
+    <string name="ftp_info_idle_timeout">%1$d분 동안 전송이 없어 자동으로 중지했습니다</string>
+    <string name="ftp_info_band_fallback_auto">이 기기에서 5GHz 핫스팟을 사용할 수 없어 자동 대역으로 전환했습니다</string>
+    <string name="ftp_info_ip_changed">네트워크 주소가 %1$s(으)로 변경되었습니다</string>
+
+    <string name="ftp_error_fgs_permission">필수 권한이 없어 FTP 포그라운드 서비스를 시작할 수 없습니다.</string>
+    <string name="ftp_error_wifi_disabled">Wi-Fi가 꺼져 있습니다. Wi-Fi를 켠 뒤 다시 시도하세요.</string>
+    <string name="ftp_error_permission_missing">근처 Wi-Fi 또는 위치 권한이 필요합니다.</string>
+    <string name="ftp_error_local_network_permission_missing">Android 17 이상에서 FTP 수신을 시작하려면 로컬 네트워크 권한이 필요합니다.</string>
+    <string name="ftp_error_p2p_unsupported">이 기기에서는 Wi-Fi Direct를 지원하지 않습니다.</string>
+    <string name="ftp_error_p2p_busy">Wi-Fi Direct가 사용 중입니다(코드 %1$d). 다른 Wi-Fi Direct 앱을 종료 후 다시 시도하세요.</string>
+    <string name="ftp_error_p2p_timeout">Wi-Fi Direct 그룹 생성 응답 시간이 초과되었습니다. 다시 시도하세요.</string>
+    <string name="ftp_error_p2p_failed">Wi-Fi Direct 그룹 생성에 실패했습니다(코드 %1$d).</string>
+    <string name="ftp_error_hotspot_unsupported">이 기기에서는 로컬 전용 핫스팟을 지원하지 않습니다.</string>
+    <string name="ftp_error_hotspot_failed">로컬 전용 핫스팟을 시작하지 못했습니다(코드 %1$d).</string>
+    <string name="ftp_error_no_local_ip">로컬 Wi-Fi IPv4 주소를 찾을 수 없습니다.</string>
+    <string name="ftp_error_port_in_use">FTP 포트 %1$d가 이미 사용 중입니다.</string>
+    <string name="ftp_error_bind_failed">FTP 서버 바인딩에 실패했습니다(%1$s:%2$d).</string>
+    <string name="ftp_error_generic">FTP 수신 오류: %1$s</string>
+
+    <string name="ftp_log_ignored_raw">RAW 저장 꺼짐: 정상 응답 후 무시됨</string>
+    <string name="ftp_log_saved_image">DCIM/AlphaGPS에 저장됨</string>
+    <string name="ftp_log_saved_raw">Download/AlphaGPS_RAW에 저장됨</string>
+    <string name="ftp_log_saved_to_path">%1$s에 저장됨</string>
+    <string name="ftp_log_save_failed">파일 저장 실패</string>
+    <string name="ftp_log_invalid_file">손상되었거나 불완전한 파일을 폐기했습니다</string>
+    <string name="ftp_log_transfer_aborted">전송이 중단되었습니다</string>
+
+    <!-- UI: Top bar & Navigation -->
+    <string name="ftp_topbar_button">FTP</string>
+    <string name="ftp_screen_title">FTP 사진 수신</string>
+    <string name="ftp_cd_back">뒤로</string>
+    <string name="ftp_cd_settings">FTP 설정</string>
+    <string name="ftp_cd_guide">소니 카메라 FTP 가이드</string>
+    <string name="ftp_cd_copy">%1$s 복사</string>
+    <string name="ftp_cd_clear_logs">수신 로그 비우기</string>
+
+    <!-- UI: Server status & Control -->
+    <string name="ftp_status_stopped">중지됨</string>
+    <string name="ftp_status_starting">시작 중…</string>
+    <string name="ftp_status_running">수신 대기</string>
+    <string name="ftp_status_error">오류</string>
+    <string name="ftp_server_control_title">로컬 FTP 서버</string>
+    <string name="ftp_server_received_count">누적 %1$d장 수신</string>
+    <string name="ftp_server_toggle_cd">FTP 수신 서버 켜기/끄기</string>
+    <string name="ftp_server_starting_hint">로컬 Wi-Fi 네트워크와 FTP 포트를 준비하는 중입니다…</string>
+    <string name="ftp_server_stopped_hint">스위치를 켜면 카메라에서 보낸 사진을 바로 수신합니다.</string>
+    <string name="ftp_server_running_hint">로컬 네트워크에서 카메라 FTP 전송을 기다리는 중입니다.</string>
+    <string name="ftp_server_restarting_notice">새 설정을 적용하기 위해 FTP 서버를 재시작합니다…</string>
+
+    <!-- UI: Permissions -->
+    <string name="ftp_perm_required_title">필수 권한 필요</string>
+    <string name="ftp_perm_local_network_desc_37">Android 17 이상에서 Wi-Fi Direct 그룹, 로컬 핫스팟 또는 로컬 FTP 서버를 열려면 로컬 네트워크 권한이 필요합니다.</string>
+    <string name="ftp_perm_wifi_desc_33">카메라 전송용 Wi-Fi Direct 그룹 또는 로컬 핫스팟을 생성하려면 근처 Wi-Fi 기기 권한이 필요합니다.</string>
+    <string name="ftp_perm_location_desc">이 Android 버전에서 Wi-Fi Direct 또는 로컬 핫스팟을 제어하려면 정확한 위치 권한이 필요합니다.</string>
+    <string name="ftp_perm_storage_desc">Android 9 이하에서 수신 사진을 DCIM/AlphaGPS에 저장하려면 저장공간 권한이 필요합니다.</string>
+    <string name="ftp_perm_notif_warning_title">알림 권한 꺼짐</string>
+    <string name="ftp_perm_notif_warning_desc">사진 수신은 계속 동작하지만 백그라운드 상태 알림과 사진 미리보기 알림이 표시되지 않습니다.</string>
+    <string name="ftp_perm_request_button">권한 허용</string>
+    <string name="ftp_perm_settings_button">앱 설정</string>
+
+    <!-- UI: Network mode -->
+    <string name="ftp_mode_section_title">로컬 네트워크 모드</string>
+    <string name="ftp_mode_wifi_direct">Wi-Fi Direct (고정 IP)</string>
+    <string name="ftp_mode_local_hotspot">로컬 핫스팟</string>
+    <string name="ftp_mode_existing_wifi">현재 Wi-Fi·핫스팟</string>
+    <string name="ftp_mode_wifi_direct_desc">모바일 데이터를 공유하지 않고 고정 IP(보통 192.168.49.1)로 로컬 그룹을 엽니다.</string>
+    <string name="ftp_mode_local_hotspot_desc">시스템이 발급한 SSID·비밀번호로 로컬 전용 핫스팟을 엽니다.</string>
+    <string name="ftp_mode_existing_wifi_desc">현재 연결된 Wi-Fi 또는 사용 중인 핫스팟 주소에 바인딩합니다.</string>
+
+    <!-- UI: Connection info card -->
+    <string name="ftp_conn_title_active">연결 정보 (실행 중)</string>
+    <string name="ftp_conn_title_preview">연결 정보 (미리보기)</string>
+    <string name="ftp_cellular_keep_badge">셀룰러 인터넷 유지 · 모바일 데이터 미공유</string>
+    <string name="ftp_conn_wifi_first_hint">카메라에서 먼저 %1$s Wi-Fi에 연결하세요</string>
+    <string name="ftp_conn_mode">모드</string>
+    <string name="ftp_conn_band">대역</string>
+    <string name="ftp_conn_ssid">Wi-Fi SSID</string>
+    <string name="ftp_conn_wifi_password">Wi-Fi 비밀번호</string>
+    <string name="ftp_conn_ip">IP 주소</string>
+    <string name="ftp_conn_port">포트</string>
+    <string name="ftp_conn_username">FTP 아이디</string>
+    <string name="ftp_conn_password">FTP 비밀번호</string>
+    <string name="ftp_conn_anonymous_allowed">익명 접속 허용됨</string>
+    <string name="ftp_conn_value_pending">시작 시 할당</string>
+    <string name="ftp_conn_value_current_wifi">현재 Wi-Fi 설정 사용</string>
+    <string name="ftp_conn_copy_all">전체 복사</string>
+    <string name="ftp_copied_toast">%1$s 복사됨</string>
+    <string name="ftp_copied_all_toast">전체 연결 정보를 복사했습니다</string>
+    <string name="ftp_copy_all_label">AlphaGPS FTP</string>
+
+    <!-- UI: Storage & Controls -->
+    <string name="ftp_storage_section_title">저장 및 제어</string>
+    <string name="ftp_storage_image_path_label">JPEG / HEIF 저장 경로</string>
+    <string name="ftp_storage_image_path_single">DCIM/AlphaGPS/</string>
+    <string name="ftp_storage_image_path_model_slash_date">DCIM/AlphaGPS/A7M5/2026-04-19/</string>
+    <string name="ftp_storage_image_path_model_date">DCIM/AlphaGPS/A7M5_2026-04-19/</string>
+    <string name="ftp_storage_image_path_date_model">DCIM/AlphaGPS/2026-04-19_A7M5/</string>
+    <string name="ftp_storage_folder_mode_title">폴더 정리 방식</string>
+    <string name="ftp_storage_folder_mode_single">단일 폴더</string>
+    <string name="ftp_storage_folder_mode_model_slash_date">기종 / 날짜</string>
+    <string name="ftp_storage_folder_mode_model_date">기종_날짜 (추천)</string>
+    <string name="ftp_storage_folder_mode_date_model">날짜_기종</string>
+    <string name="ftp_storage_folder_mode_gallery_hint">삼성 갤러리는 맨 끝 폴더명만 앨범명으로 보이므로 기종_날짜를 추천합니다.</string>
+    <string name="ftp_storage_save_raw_title">RAW(ARW) 별도 저장</string>
+    <string name="ftp_storage_save_raw_desc">켜면 Download/AlphaGPS_RAW에 저장합니다. 끄면 정상 응답 후 무시합니다.</string>
+    <string name="ftp_storage_notify_title">수신 완료 알림 (썸네일 미리보기)</string>
+    <string name="ftp_storage_notify_desc">사진 수신이 끝나면 썸네일이 포함된 알림을 표시합니다.</string>
+    <string name="ftp_idle_timeout_title">무전송 자동 종료</string>
+    <string name="ftp_idle_off">끄기</string>
+    <string name="ftp_idle_15">15분</string>
+    <string name="ftp_idle_30">30분</string>
+    <string name="ftp_idle_60">60분</string>
+
+    <!-- UI: Transfer logs -->
+    <string name="ftp_logs_section_title">최근 수신 로그</string>
+    <string name="ftp_logs_empty">아직 수신 내역이 없습니다. 카메라에서 보낸 사진이 여기에 표시됩니다.</string>
+    <string name="ftp_logs_clear">비우기</string>
+    <string name="ftp_logs_status_success">성공</string>
+    <string name="ftp_logs_status_failed">실패</string>
+    <string name="ftp_logs_status_ignored_raw">RAW 무시</string>
+    <string name="ftp_logs_saved_as">저장 파일명: %1$s</string>
+    <string name="ftp_logs_open_hint">탭하여 갤러리에서 열기</string>
+    <string name="ftp_logs_open_failed">이 파일을 열 수 있는 앱이 없습니다.</string>
+
+    <!-- UI: Settings dialog -->
+    <string name="ftp_settings_title">FTP 및 Wi-Fi Direct 설정</string>
+    <string name="ftp_settings_port_label">FTP 포트</string>
+    <string name="ftp_settings_port_hint">1024~65535 (기본 2121)</string>
+    <string name="ftp_settings_passive_start_label">패시브 포트 시작</string>
+    <string name="ftp_settings_passive_end_label">패시브 포트 끝</string>
+    <string name="ftp_settings_passive_hint">1024~65535 범위, 시작 &lt;= 끝 (기본 50000~50010)</string>
+    <string name="ftp_settings_username_label">FTP 아이디</string>
+    <string name="ftp_settings_password_label">FTP 비밀번호</string>
+    <string name="ftp_settings_generate">랜덤 생성</string>
+    <string name="ftp_settings_anonymous_title">익명 접속 허용</string>
+    <string name="ftp_settings_anonymous_desc">기본은 꺼짐입니다. 켜면 같은 로컬 네트워크의 누구나 비밀번호 없이 파일을 업로드할 수 있습니다.</string>
+    <string name="ftp_settings_wifi_section">Wi-Fi Direct 그룹</string>
+    <string name="ftp_settings_ssid_suffix_label">SSID 접미사</string>
+    <string name="ftp_settings_ssid_preview">전체 SSID: %1$s (%2$d / 32바이트)</string>
+    <string name="ftp_settings_wifi_pass_label">Wi-Fi Direct 비밀번호</string>
+    <string name="ftp_settings_wifi_pass_hint">ASCII 출력 가능 문자 8~63자</string>
+    <string name="ftp_settings_band_label">선호 대역</string>
+    <string name="ftp_band_5ghz">5GHz</string>
+    <string name="ftp_band_2ghz">2.4GHz</string>
+    <string name="ftp_band_auto">자동</string>
+    <string name="ftp_settings_error_port">유효한 포트(1024~65535)를 입력하세요.</string>
+    <string name="ftp_settings_error_passive_range">1024~65535 범위에서 시작 &lt;= 끝으로 입력하세요.</string>
+    <string name="ftp_settings_error_username">아이디를 입력하세요.</string>
+    <string name="ftp_settings_error_password">익명 접속이 꺼져 있을 때는 비밀번호가 필요합니다.</string>
+    <string name="ftp_settings_error_ssid">전체 SSID는 DIRECT-AG-… 형식의 9~32바이트여야 합니다.</string>
+    <string name="ftp_settings_error_ssid_chars">접미사는 영문, 숫자, -, _만 사용할 수 있습니다.</string>
+    <string name="ftp_settings_error_wifi_pass">비밀번호는 ASCII 출력 가능 문자 8~63자여야 합니다.</string>
+    <string name="ftp_action_save">저장</string>
+    <string name="ftp_action_cancel">취소</string>
+    <string name="ftp_action_close">닫기</string>
+
+    <!-- UI: Sony guide bottom sheet -->
+    <string name="ftp_guide_title">소니 카메라 FTP 가이드</string>
+    <string name="ftp_guide_subtitle">A7R6 / A7C II 기준 서버 2 권장 설정</string>
+    <string name="ftp_guide_current_values_title">카메라에 입력할 현재 값</string>
+    <string name="ftp_guide_server_profile_title">1. 서버 2 등록</string>
+    <string name="ftp_guide_server_profile_body">메뉴 → 네트워크 → 전송/원격 → FTP 전송 기능 → 서버 설정 → 서버 2\n• 보안 프로토콜: 끔 (평문 FTP)\n• 패시브 모드: 켬\n• 호스트 / IP: %1$s\n• 포트: %2$d\n• 대상 폴더: / (루트)\n• 사용자 / 비밀번호: 위 연결 정보 값 입력 (익명 허용 시 익명 선택)</string>
+    <string name="ftp_guide_wifi_title">2. 카메라를 휴대폰 Wi-Fi에 연결</string>
+    <string name="ftp_guide_wifi_body">카메라에서 Wi-Fi Direct 그룹(SSID: %1$s) 또는 화면에 표시된 로컬 핫스팟에 연결하세요. 휴대폰 모바일 데이터는 유지되며 카메라로 공유되지 않습니다.</string>
+    <string name="ftp_guide_jpeg_title">3. JPEG만 전송 및 C1 보호 지정 워크플로</string>
+    <string name="ftp_guide_jpeg_body">• 빠른 전송을 위해 전송 파일 형식은 JPEG만 선택하세요.\n• C1(또는 사용자 버튼)에 보호 / FTP 전송 기능을 지정하세요.\n• 재생 화면에서 보낼 사진에 C1을 누르면 DCIM/AlphaGPS로 자동 전송됩니다.\n• RAW 저장을 꺼 두면 실수로 전송된 RAW도 정상 응답 후 무시해 저장공간을 아낍니다.</string>
+    <string name="ftp_guide_tip_title">팁</string>
+    <string name="ftp_guide_tip_body">서버 1은 집·스튜디오용으로 유지하고, 서버 2를 AlphaGPS 야외 전송 전용으로 두면 전환이 편합니다.</string>
+</resources>
